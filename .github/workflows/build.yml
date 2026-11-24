@@ -27,10 +27,10 @@ jobs:
             alpine-version: 3.24
           - oort-version: 8.5
             alpine-version: 3.24
-          - oort-version: 8.6-rc
+          - oort-version: 8.6
             alpine-version: 3.24
 
-    continue-on-error: ${{ matrix.oort-version == '8.6-rc' }}
+    continue-on-error: ${{ matrix.oort-version == '8.6' }}
     
     steps:
       - name: Checkout repository

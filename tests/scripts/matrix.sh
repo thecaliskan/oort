@@ -2,7 +2,7 @@
 # Shared framework × PHP version matrix for CI and local runs.
 set -euo pipefail
 
-PHP_VERSIONS=(8.2 8.3 8.4 8.5 8.6-rc)
+PHP_VERSIONS=(8.2 8.3 8.4 8.5 8.6)
 LARAVEL_VERSIONS=(12 13)
 SYMFONY_VERSIONS=(7.4 8.0 8.1)
 OORT_PLATFORMS=(linux/amd64 linux/arm64 linux/ppc64le linux/s390x)
@@ -18,7 +18,7 @@ symfony_combo_supported() {
 
   if [ "$symfony" = "8.0" ] || [ "$symfony" = "8.1" ]; then
     case "$php" in
-      8.4|8.5|8.6-rc) return 0 ;;
+      8.4|8.5|8.6) return 0 ;;
       *) return 1 ;;
     esac
   fi
@@ -32,7 +32,7 @@ laravel_combo_supported() {
 
   if [ "$laravel" = "13" ]; then
     case "$php" in
-      8.3|8.4|8.5|8.6-rc) return 0 ;;
+      8.3|8.4|8.5|8.6) return 0 ;;
       *) return 1 ;;
     esac
   fi
