@@ -11,10 +11,9 @@ RUN set -eux; \
     apk upgrade --no-cache; \
     apk add --no-cache --virtual .build-deps $PHPIZE_DEPS postgresql-dev brotli-dev icu-dev libzip-dev libssh2-dev libucontext-dev ca-certificates; \
     apk add --no-cache libstdc++ postgresql-libs icu-libs libzip libssh2 libucontext; \
-    for ext in igbinary:igbinary/igbinary redis:phpredis/phpredis swoole:swoole/swoole-src ssh2:php/pecl-networking-ssh2; do \
-        name="${ext%%:*}"; repo="${ext#*:}"; \
-        url="$(wget -qO- "https://api.github.com/repos/${repo}/releases/latest" | sed -n 's/.*"tarball_url"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1)"; \
-        [ -n "${url}" ] || url="https://github.com/${repo}/archive/refs/tags/$(wget -qO- "https://api.github.com/repos/${repo}/tags?per_page=1" | sed -n 's/.*"name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1).tar.gz"; \
+    for ext in "igbinary:igbinary/igbinary:3.2.17RC1" "redis:phpredis/phpredis:latest" "swoole:swoole/swoole-src:latest" "ssh2:php/pecl-networking-ssh2:latest"; do \
+        name="${ext%%:*}"; rest="${ext#*:}"; repo="${rest%:*}"; ver="${rest##*:}"; \
+        if [ -n "${ver}" ] && [ "${ver}" != "latest" ]; then url="https://github.com/${repo}/archive/refs/tags/${ver}.tar.gz"; else url="$(wget -qO- "https://api.github.com/repos/${repo}/releases/latest" | sed -n 's/.*"tarball_url"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1)"; [ -n "${url}" ] || url="https://github.com/${repo}/archive/refs/tags/$(wget -qO- "https://api.github.com/repos/${repo}/tags?per_page=1" | sed -n 's/.*"name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1).tar.gz"; fi; \
         mkdir -p "/tmp/ext-${name}" && wget -qO- "${url}" | tar -xz --strip-components=1 -C "/tmp/ext-${name}"; \
         cd "/tmp/ext-${name}" && phpize && ( [ "${name}" = "swoole" ] && LDFLAGS="-lucontext" ./configure || ./configure ) && make -j"$(nproc)" && make install && cd / && rm -rf "/tmp/ext-${name}"; \
     done; \
