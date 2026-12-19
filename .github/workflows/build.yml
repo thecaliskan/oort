@@ -20,15 +20,15 @@ jobs:
       matrix:
         include:
           - oort-version: 8.2
-            alpine-version: 3.24
+            alpine-version: 3.25
           - oort-version: 8.3
-            alpine-version: 3.24
+            alpine-version: 3.25
           - oort-version: 8.4
-            alpine-version: 3.24
+            alpine-version: 3.25
           - oort-version: 8.5
-            alpine-version: 3.24
+            alpine-version: 3.25
           - oort-version: 8.6
-            alpine-version: 3.24
+            alpine-version: 3.25
 
     continue-on-error: ${{ matrix.oort-version == '8.6' }}
     
